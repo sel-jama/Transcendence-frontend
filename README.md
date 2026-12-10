@@ -1,28 +1,18 @@
 # Transcendence
 
-> Vanilla JavaScript · Bootstrap · Django · PostgreSQL
+![Paddle Through the Fallout, the landing screen from the project](Front/images2/screenshot.webp)
 
-A browser-based Pong platform for the 42 curriculum. The frontend brings gameplay, profiles, friends, and rankings together in a single-page application. The repository also contains the backend and Docker Compose setup.
+A browser-based Pong platform with online and offline play. The frontend moves between registration, player profiles, friends, rankings, and the arena as a vanilla JavaScript single-page application.
 
-![Pong in the browser. Players, paddles and a ball share one game view.](docs/project-diagram.svg)
+## Pick a part of the game
 
-## Explore the app
-
-| Area | Where to look |
+| To explore… | Start here |
 | --- | --- |
-| SPA navigation and views | [`Front/js/`](Front/js/) |
-| Online and offline game code | [`Front/game_src/`](Front/game_src/) |
-| Django services | [`Back/backend/`](Back/backend/) |
-| HTTPS and reverse proxy routes | [Nginx configuration](nginx/conf/nginx.conf) |
+| How the app switches screens | [SPA router](Front/js/router.js) |
+| How a local match is assembled | [Offline game](Front/game_src/game_offline/Game.js) · [ball](Front/game_src/game_offline/Ball.js) · [paddles](Front/game_src/game_offline/Paddle.js) |
+| How online play is organized | [Online arena](Front/game_src/game_online/) · [Django game service](Back/backend/game/) |
+| How a browser reaches the services | [Nginx routes](nginx/conf/nginx.conf) · [Compose configuration](docker-compose.yml) |
 
-The frontend includes sign-in, registration and two-factor authentication screens, plus profile, friends, dashboard, and leaderboard views. Nginx serves the browser app and proxies API and WebSocket requests to the backend.
+## Start the platform
 
-## Local setup
-
-Use Docker with Compose. Review the environment configuration referenced by [`docker-compose.yml`](docker-compose.yml) and supply your own development values before starting. Run from the repository root.
-
-~~~bash
-docker compose up --build
-~~~
-
-Open `https://localhost:8443` once the services are ready. External sign-in flows may require their own local provider configuration.
+Configure the development environment values referenced by Compose. From the repository root, run `docker compose up --build` and open `https://localhost:8443` once the services are ready. External sign-in requires its provider configuration.
