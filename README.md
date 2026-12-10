@@ -4,6 +4,8 @@
 
 A browser-based Pong platform for the 42 curriculum. The frontend brings gameplay, profiles, friends, and rankings together in a single-page application. The repository also contains the backend and Docker Compose setup.
 
+![Pong in the browser. Players, paddles and a ball share one game view.](docs/project-diagram.svg)
+
 ## Explore the app
 
 | Area | Where to look |
