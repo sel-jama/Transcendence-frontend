@@ -1,35 +1,26 @@
-# Overview
-A modern Single-Page Application (SPA) gaming platform built with vanilla JavaScript, focusing on performance and user experience.
+# Transcendence
 
-## Core Functionality
-- User Interface and Authentication:
-    Implement the single-page application structure using vanilla JavaScript.
-  
-- Develop the user authentication system:
-    Login form
-    Registration form
-    Password reset functionality
-  
-- Build the user profile page:
-  User information,  avatar upload feature ...
+> Vanilla JavaScript · Bootstrap · Django · PostgreSQL
 
+A browser-based Pong platform for the 42 curriculum. The frontend brings gameplay, profiles, friends, and rankings together in a single-page application. The repository also contains the backend and Docker Compose setup.
 
-- Implement the friends list feature:
-  Add/remove friends
-  Display online status
+## Explore the app
 
-- Create the match history page
-  
-- Implement responsive design for all device sizes
-- Integrate Bootstrap for UI components and styling
-  
-- Game custimasation: 
-    A settings menu where users can change game parameters.
-    Unified design across all games, ensuring a consistent visual and interactive experience on the front end.
+| Area | Where to look |
+| --- | --- |
+| SPA navigation and views | [`Front/js/`](Front/js/) |
+| Online and offline game code | [`Front/game_src/`](Front/game_src/) |
+| Django services | [`Back/backend/`](Back/backend/) |
+| HTTPS and reverse proxy routes | [Nginx configuration](nginx/conf/nginx.conf) |
 
+The frontend includes sign-in, registration and two-factor authentication screens, plus profile, friends, dashboard, and leaderboard views. Nginx serves the browser app and proxies API and WebSocket requests to the backend.
 
-# Device compatibility:
-      - chrome
-      - firefox
-# Usage
-      docker-compose up --build
+## Local setup
+
+Use Docker with Compose. Review the environment configuration referenced by [`docker-compose.yml`](docker-compose.yml) and supply your own development values before starting. Run from the repository root.
+
+~~~bash
+docker compose up --build
+~~~
+
+Open `https://localhost:8443` once the services are ready. External sign-in flows may require their own local provider configuration.
